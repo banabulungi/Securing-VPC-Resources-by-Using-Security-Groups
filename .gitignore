@@ -1,0 +1,19 @@
+# Terraform
+.terraform/
+*.tfstate
+*.tfstate.*
+*.tfvars
+*.tfvars.*
+crash.log
+override.tf
+override.tf.json
+.terraform.lock.hcl
+
+# Local environment files
+*.pem
+*.key
+*.log
+
+# IDE settings
+.vscode/
+.idea/
