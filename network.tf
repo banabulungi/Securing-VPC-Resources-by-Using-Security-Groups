@@ -1,23 +1,23 @@
-resource "aws_vpc" "lab" {
+resource "aws_vpc" "biniproject" {
   cidr_block           = var.vpc_cidr
   enable_dns_hostnames = true
   enable_dns_support   = true
 
   tags = merge(local.common_tags, {
-    Name = "LabVPC"
+    Name = "biniproject-VPC"
   })
 }
 
-resource "aws_internet_gateway" "lab" {
-  vpc_id = aws_vpc.lab.id
+resource "aws_internet_gateway" "biniproject" {
+  vpc_id = aws_vpc.biniproject.id
 
   tags = merge(local.common_tags, {
-    Name = "LabIGW"
+    Name = "biniproject-IGW"
   })
 }
 
 resource "aws_subnet" "public_a" {
-  vpc_id                  = aws_vpc.lab.id
+  vpc_id                  = aws_vpc.biniproject.id
   cidr_block              = var.public_subnet_a_cidr
   availability_zone       = data.aws_availability_zones.available.names[0]
   map_public_ip_on_launch = true
@@ -29,7 +29,7 @@ resource "aws_subnet" "public_a" {
 }
 
 resource "aws_subnet" "public_b" {
-  vpc_id                  = aws_vpc.lab.id
+  vpc_id                  = aws_vpc.biniproject.id
   cidr_block              = var.public_subnet_b_cidr
   availability_zone       = data.aws_availability_zones.available.names[1]
   map_public_ip_on_launch = true
@@ -41,7 +41,7 @@ resource "aws_subnet" "public_b" {
 }
 
 resource "aws_subnet" "private" {
-  vpc_id                  = aws_vpc.lab.id
+  vpc_id                  = aws_vpc.biniproject.id
   cidr_block              = var.private_subnet_cidr
   availability_zone       = data.aws_availability_zones.available.names[0]
   map_public_ip_on_launch = false
@@ -60,23 +60,23 @@ resource "aws_eip" "nat" {
   })
 }
 
-resource "aws_nat_gateway" "lab" {
+resource "aws_nat_gateway" "biniproject" {
   allocation_id = aws_eip.nat.id
   subnet_id     = aws_subnet.public_a.id
 
-  depends_on = [aws_internet_gateway.lab]
+  depends_on = [aws_internet_gateway.biniproject]
 
   tags = merge(local.common_tags, {
-    Name = "LabNATGateway"
+    Name = "biniproject-NATGateway"
   })
 }
 
 resource "aws_route_table" "public" {
-  vpc_id = aws_vpc.lab.id
+  vpc_id = aws_vpc.biniproject.id
 
   route {
     cidr_block = "0.0.0.0/0"
-    gateway_id = aws_internet_gateway.lab.id
+    gateway_id = aws_internet_gateway.biniproject.id
   }
 
   tags = merge(local.common_tags, {
@@ -85,11 +85,11 @@ resource "aws_route_table" "public" {
 }
 
 resource "aws_route_table" "private" {
-  vpc_id = aws_vpc.lab.id
+  vpc_id = aws_vpc.biniproject.id
 
   route {
     cidr_block     = "0.0.0.0/0"
-    nat_gateway_id = aws_nat_gateway.lab.id
+    nat_gateway_id = aws_nat_gateway.biniproject.id
   }
 
   tags = merge(local.common_tags, {

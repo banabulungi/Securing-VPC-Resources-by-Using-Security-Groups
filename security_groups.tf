@@ -1,7 +1,7 @@
 resource "aws_security_group" "proxy" {
   name        = "ProxySG"
   description = "Allows inbound HTTP from the internet to proxy instances."
-  vpc_id      = aws_vpc.lab.id
+  vpc_id      = aws_vpc.biniproject.id
 
   ingress {
     description = "HTTP from internet"
@@ -27,7 +27,7 @@ resource "aws_security_group" "proxy" {
 resource "aws_security_group" "app" {
   name        = "AppServerSG"
   description = "Allows HTTP from instances that are members of ProxySG and SSH from BastionSG."
-  vpc_id      = aws_vpc.lab.id
+  vpc_id      = aws_vpc.biniproject.id
 
   ingress {
     description     = "HTTP from proxy security group"
@@ -61,7 +61,7 @@ resource "aws_security_group" "app" {
 resource "aws_security_group" "bastion" {
   name        = "BastionSG"
   description = "Allows SSH access to bastion host."
-  vpc_id      = aws_vpc.lab.id
+  vpc_id      = aws_vpc.biniproject.id
 
   ingress {
     description = "SSH to bastion"

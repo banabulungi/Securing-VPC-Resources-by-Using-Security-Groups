@@ -1,6 +1,6 @@
 output "vpc_id" {
-  description = "Lab VPC ID."
-  value       = aws_vpc.lab.id
+  description = "biniproject VPC ID."
+  value       = aws_vpc.biniproject.id
 }
 
 output "public_subnet_a_id" {

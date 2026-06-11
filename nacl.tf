@@ -1,5 +1,5 @@
-resource "aws_network_acl" "lab" {
-  vpc_id = aws_vpc.lab.id
+resource "aws_network_acl" "biniproject" {
+  vpc_id = aws_vpc.biniproject.id
 
   subnet_ids = [
     aws_subnet.public_a.id,
@@ -7,7 +7,7 @@ resource "aws_network_acl" "lab" {
     aws_subnet.private.id
   ]
 
-  # Default allow rules to keep the lab reachable.
+  # Default allow rules to keep the biniproject resources reachable.
   ingress {
     rule_no    = 100
     protocol   = "-1"
@@ -27,15 +27,15 @@ resource "aws_network_acl" "lab" {
   }
 
   tags = merge(local.common_tags, {
-    Name = "LabVPC-NACL"
+    Name = "biniproject-VPC-NACL"
   })
 }
 
-# Optional NACL demonstration rules matching the lab concept:
+# Optional NACL demonstration rules matching the biniproject concept:
 # Rule 98 allows HTTP before rule 99 denies HTTP because NACLs evaluate lowest number first.
 resource "aws_network_acl_rule" "allow_http_rule_98" {
   count          = var.create_restrictive_nacl_rules ? 1 : 0
-  network_acl_id = aws_network_acl.lab.id
+  network_acl_id = aws_network_acl.biniproject.id
   rule_number    = 98
   egress         = false
   protocol       = "tcp"
@@ -47,7 +47,7 @@ resource "aws_network_acl_rule" "allow_http_rule_98" {
 
 resource "aws_network_acl_rule" "deny_http_rule_99" {
   count          = var.create_restrictive_nacl_rules ? 1 : 0
-  network_acl_id = aws_network_acl.lab.id
+  network_acl_id = aws_network_acl.biniproject.id
   rule_number    = 99
   egress         = false
   protocol       = "tcp"

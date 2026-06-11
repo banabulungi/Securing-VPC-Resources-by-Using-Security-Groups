@@ -1,7 +1,7 @@
 variable "project_name" {
   description = "Project name used for resource naming."
   type        = string
-  default     = "Securing-VPC-Resources-by-Using-Security-Groups"
+  default     = "biniproject"
 }
 
 variable "environment" {
@@ -17,7 +17,7 @@ variable "aws_region" {
 }
 
 variable "vpc_cidr" {
-  description = "CIDR block for the Lab VPC."
+  description = "CIDR block for the biniproject VPC."
   type        = string
   default     = "10.0.0.0/16"
 }
@@ -41,7 +41,7 @@ variable "private_subnet_cidr" {
 }
 
 variable "my_ip_cidr" {
-  description = "Your public IP in CIDR notation for SSH to bastion. Example: 203.0.113.10/32. For lab only, you can use 0.0.0.0/0, but it is not recommended."
+  description = "Your public IP in CIDR notation for SSH to bastion. Example: 203.0.113.10/32. For demo/testing, you can use 0.0.0.0/0, but it is not recommended."
   type        = string
   default     = "0.0.0.0/0"
 }

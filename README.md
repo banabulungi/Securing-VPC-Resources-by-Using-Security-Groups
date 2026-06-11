@@ -1,8 +1,8 @@
-# Securing-VPC-Resources-by-Using-Security-Groups
+# biniproject
 
-This Terraform project recreates the AWS lab pattern for securing VPC resources by using security groups.
+This Terraform project demonstrates securing VPC resources by using security groups in AWS.
 
-The lab focuses on:
+This project focuses on:
 
 - Public and private subnets
 - Route tables, internet gateway, and NAT gateway
@@ -192,7 +192,7 @@ For a real production environment, do not use `0.0.0.0/0` for SSH.
 
 ## Network ACL demonstration
 
-By default, the NACL allows traffic so the lab works immediately.
+By default, the NACL allows traffic so the project works immediately.
 
 To demonstrate NACL rule order, set this in `terraform.tfvars`:
 
